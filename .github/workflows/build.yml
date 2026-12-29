@@ -12,9 +12,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
-      - run: unzip ThaliBuilder-android.zip
-      - run: gradle -p ThaliBuilder assembleDebug
+      - run: unzip MealDecider-android.zip
+      - run: gradle -p MealDecider assembleDebug
+      - run: cp MealDecider/app/build/outputs/apk/debug/app-debug.apk MealDecider.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: thali-apk
-          path: ThaliBuilder/app/build/outputs/apk/debug/app-debug.apk
+          name: MealDecider
+          path: MealDecider.apk
